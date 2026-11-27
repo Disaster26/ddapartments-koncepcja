@@ -12,6 +12,7 @@
 <link rel="preload" as="image" href="img/hero-tel-720.webp" imagesrcset="img/hero-tel-720.webp 720w, img/hero-tel-1067.webp 1067w" imagesizes="100vw" media="(max-width:1023px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero-gosc-1600.webp" media="(min-width:1024px)" fetchpriority="high">
 <style>
+
 @font-face{font-family:Jost;font-weight:300 700;font-display:swap;src:url(fonts/jost-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+20AC}
 @font-face{font-family:Jost;font-weight:300 700;font-display:swap;src:url(fonts/jost-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
 @font-face{font-family:"Fraunces";font-weight:300 800;font-display:swap;src:url(fonts/fraunces-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+00D3,U+00F3,U+2013-2014,U+2018-2019,U+201C-201E,U+2022,U+2026}
@@ -206,6 +207,102 @@ p{margin:0}
 .wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:translate(9px,7px) rotate(9deg);opacity:0}
 .wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:1}
 @media (prefers-reduced-motion:reduce){.wylinka-badge .wy-old,.wylinka-badge .wy-pod{transition:none}.wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:none;opacity:.45}.wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:0}}
+
+.top .nav a[aria-current]{border-color:#fff}
+.menu-tel nav a[aria-current]{color:#F7B9A6}
+/* wyszukiwarka IdoBooking */
+.szukaj{position:relative;z-index:5;background:#fff;border:1px solid var(--linia);border-radius:var(--r);box-shadow:0 18px 40px -22px rgba(12,39,66,.45);padding:22px 18px;display:grid;gap:14px}
+.szukaj .sz-gl h2{font-size:clamp(24px,6vw,30px)}
+.szukaj .sz-gl p{color:var(--tekst2);font-size:15px;margin-top:6px}
+.szukaj label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--tekst2)}
+.szukaj input,.szukaj select{font:400 17px/1.3 Jost,sans-serif;min-height:50px;padding:10px 12px;border:1.5px solid var(--linia);border-radius:var(--r);background:#fff;color:var(--tekst);width:100%}
+.szukaj input:focus,.szukaj select:focus{outline:none;border-color:var(--granat)}
+.szukaj .btn{width:100%}
+.szukaj .blad{display:none;font-size:14px;color:#A3300F}
+@media (min-width:600px){.szukaj{grid-template-columns:1fr 1fr}.szukaj .sz-gl,.szukaj .sz-m,.szukaj .btn{grid-column:1/-1}}
+@media (min-width:1024px){.szukaj{grid-template-columns:1.3fr 1fr 1fr .9fr auto;align-items:end;padding:26px 28px}.szukaj .sz-gl{grid-column:1/-1}.szukaj .sz-m{grid-column:auto}.szukaj .btn{grid-column:auto;width:auto}}
+.pod-hero{margin-top:-56px}
+.pod-gl{margin-top:28px}
+@media (min-width:1024px){.pod-gl{margin-top:-64px}}
+.okruszki,.ph .lead,.ph h1{text-shadow:0 1px 14px rgba(0,0,0,.45)}
+@media (min-width:1024px){.pod-hero{margin-top:-80px}}
+/* naglowek podstron */
+.ph{position:relative;color:#fff;background:var(--czern);min-height:62svh;display:flex;align-items:flex-end;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.6) 0,rgba(10,14,20,0) 26%,rgba(10,14,20,.15) 45%,rgba(10,14,20,.82) 100%)}
+.ph .wrap{position:relative;z-index:2;padding:110px 0 84px}
+.ph h1{font-size:clamp(32px,8.6vw,56px);max-width:16ch;text-wrap:balance}
+.ph .lead{max-width:40ch}
+.okruszki{font-size:14px;opacity:.9;margin-bottom:12px}
+.okruszki a{text-decoration:none}
+.okruszki a:hover{text-decoration:underline}
+@media (min-width:1024px){.ph{min-height:min(70svh,640px)}.ph .wrap{padding-bottom:120px}}
+/* lista apartamentow z filtrami */
+.filtry{display:grid;gap:14px;margin:36px 0 24px}
+.filtry .rzad{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin:0 -16px;padding-inline:16px}
+.filtry .rzad::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--linia);border-radius:999px;background:#fff;font:500 15px/1 Jost,sans-serif;color:var(--tekst);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chip[aria-pressed="true"]{background:var(--czern);border-color:var(--czern);color:#fff}
+.filtry .lab{font-size:14px;font-weight:600;color:var(--tekst2)}
+.filtry select{font:400 16px/1.3 Jost,sans-serif;min-height:46px;padding:8px 12px;border:1.5px solid var(--linia);border-radius:var(--r);background:#fff;max-width:220px}
+.licznik{font-size:15px;color:var(--tekst2);margin-bottom:16px}
+.siatka{display:grid;gap:18px}
+@media (min-width:640px){.siatka{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.siatka{grid-template-columns:repeat(3,1fr);gap:24px}}
+.siatka .ap[hidden]{display:none}
+.tagi{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tagi li{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--szary);color:var(--tekst2)}
+.ap .cena small{font-weight:400;font-size:14px;color:#4A535E}
+.pusto{display:none;background:var(--szary);border-radius:var(--r);padding:20px;color:var(--tekst2)}
+/* strona apartamentu */
+.fakty{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fakty span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);font-size:15px;backdrop-filter:blur(4px)}
+.ap-uk{display:grid;gap:40px}
+.ap-uk .tekst h2{font-size:clamp(26px,6vw,38px)}
+.ap-uk .tekst p{margin-top:14px;color:var(--tekst2)}
+.udog{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.udog li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.udog .okno{margin-top:7px}
+.rez{background:var(--szary);border-radius:var(--r);padding:22px 18px;display:grid;gap:14px;align-self:start}
+.rez .od{font:600 26px/1 Jost,sans-serif;color:var(--czern)}
+.rez .od small{font:400 15px Jost,sans-serif;color:var(--tekst2)}
+.rez .szukaj{box-shadow:none;padding:0;border:0;background:transparent}
+.rez .sz-m{display:none}
+.rez .info{font-size:14px;color:var(--tekst2)}
+@media (min-width:1024px){.ap-uk{grid-template-columns:1.2fr .8fr;gap:72px}.rez{position:sticky;top:32px;padding:28px}.rez .szukaj{grid-template-columns:1fr 1fr}.rez .szukaj .btn,.rez .szukaj .sz-m{grid-column:1/-1}}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.gal button{padding:0;border:0;background:var(--szary);border-radius:var(--r);overflow:hidden;cursor:zoom-in;aspect-ratio:4/3;position:relative}
+.gal button:first-child{grid-column:1/-1;aspect-ratio:3/2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.3,.7,.4,1)}
+.gal button:hover img{transform:scale(1.03)}
+.gal .wiecej::after{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;background:rgba(17,17,17,.55);color:#fff;font:600 22px Jost,sans-serif}
+@media (min-width:900px){.gal{grid-template-columns:repeat(4,1fr);gap:12px}.gal button:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,12,16,.96);display:none;align-items:center;justify-content:center}
+.lb.otw{display:flex}
+.lb img{max-width:100%;max-height:82svh;width:auto;height:auto}
+.lb .x,.lb .p,.lb .n{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(17,17,17,.5);color:#fff;display:grid;place-items:center;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .p{left:10px;top:50%;transform:translateY(-50%)}.lb .n{right:10px;top:50%;transform:translateY(-50%)}
+.lb svg{width:24px;height:24px}
+.lb .lic{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.8);font-size:15px}
+.pasek-ap{grid-template-columns:auto 1fr;align-items:center}
+.pasek-ap .od{font:600 19px/1.1 Jost,sans-serif;color:var(--czern);padding-left:4px}
+.pasek-ap .od small{display:block;font:400 13px Jost,sans-serif;color:var(--tekst2)}
+/* miejscowosc */
+.fakty-m{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.fakty-m div{background:var(--szary);border-radius:var(--r);padding:16px}
+.fakty-m b{display:block;font:560 26px/1.1 "Fraunces",serif;color:var(--czern)}
+.fakty-m span{font-size:14px;color:var(--tekst2)}
+.inne-m{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.inne-m a{text-decoration:none}
+.tekst-sek{max-width:68ch}
+.tekst-sek p{margin-top:14px;color:var(--tekst2)}
+.kroki{counter-reset:k;list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
+.kroki li{counter-increment:k;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.kroki li::before{content:counter(k);width:44px;height:44px;border-radius:50%;background:var(--koral);color:#fff;display:grid;place-items:center;font:600 18px Jost,sans-serif}
+.kroki b{display:block;font-size:18px;color:var(--czern)}
+.kroki span{color:var(--tekst2)}
+.notka{font-size:13px;color:var(--tekst2);margin-top:10px}
+
 </style>
 </head>
 <body>
@@ -219,9 +316,9 @@ p{margin:0}
 
 <header class="top">
  <div class="top-in">
-  <nav class="nav nav-l" aria-label="Dla gości"><a href="#apartamenty">Apartamenty</a><a href="#miejscowosci">Miejscowości</a><a href="#opieka">Opieka nad gośćmi</a></nav>
-  <a class="logo" href="#" aria-label="D&amp;D Apartments, strona główna"><img src="img/logo-biale.png" width="560" height="220" alt="D&amp;D Apartments"></a>
-  <nav class="nav nav-p" aria-label="Dla właścicieli i kontakt"><a href="#wlasciciele">Dla właścicieli</a><a href="#kontakt">Kontakt</a><a class="btn btn-koral" href="https://client41339.idobooking.com/book-now/" rel="noopener">Rezerwuj</a></nav>
+  <nav class="nav nav-l" aria-label="Dla gości"><a href="apartamenty.html">Apartamenty</a><a href="dziwnow.html">Miejscowości</a><a href="o-nas.html">O nas</a></nav>
+  <a class="logo" href="index.html" aria-label="D&amp;D Apartments, strona główna"><img src="img/logo-biale.png" width="560" height="220" alt="D&amp;D Apartments"></a>
+  <nav class="nav nav-p" aria-label="Dla właścicieli i kontakt"><a href="wspolpraca.html">Dla właścicieli</a><a href="kontakt.html">Kontakt</a><a class="btn btn-koral" href="apartamenty.html#szukaj">Rezerwuj</a></nav>
   <div class="top-akcje">
    <a class="ikon" href="tel:+48886741747" aria-label="Zadzwoń: 886 741 747"><svg><use href="#tel"/></svg></a>
    <button class="ikon" type="button" id="menuOtw" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menuTel"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></svg></button>
@@ -231,11 +328,12 @@ p{margin:0}
 
 <div class="menu-tel" id="menuTel" role="dialog" aria-modal="true" aria-label="Menu">
  <div class="gora"><img src="img/logo-biale.png" width="560" height="220" alt="D&amp;D Apartments" style="height:40px;width:auto"><button class="ikon" type="button" id="menuZam" aria-label="Zamknij menu"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <nav aria-label="Menu na telefonie"><a href="#apartamenty">Apartamenty</a><a href="#miejscowosci">Miejscowości</a><a href="#opieka">Opieka nad gośćmi</a><a href="#wlasciciele">Dla właścicieli</a><a href="#kontakt">Kontakt</a></nav>
- <div class="stopa"><a class="btn btn-koral" href="https://client41339.idobooking.com/book-now/" rel="noopener">Sprawdź wolne terminy</a><a class="btn btn-jasny" href="tel:+48886741747"><svg><use href="#tel"/></svg>886 741 747</a></div>
+ <nav aria-label="Menu na telefonie"><a href="index.html" aria-current="page">Strona główna</a><a href="apartamenty.html">Apartamenty</a><a href="dziwnow.html">Miejscowości</a><a href="o-nas.html">O nas</a><a href="wspolpraca.html">Dla właścicieli</a><a href="kontakt.html">Kontakt</a></nav>
+ <div class="stopa"><a class="btn btn-koral" href="apartamenty.html#szukaj">Sprawdź wolne terminy</a><a class="btn btn-jasny" href="tel:+48886741747"><svg><use href="#tel"/></svg>886 741 747</a></div>
 </div>
 
 <main>
+
 <section class="hero">
  <div class="pol gosc">
   <picture>
@@ -247,7 +345,7 @@ p{margin:0}
    <h1>Apartamenty nad morzem w&nbsp;Dziwnowie i&nbsp;okolicy</h1>
    <p class="lead">Wybierasz apartament, a my dbamy o&nbsp;resztę: od powitania po zakupy przed przyjazdem i&nbsp;pomoc o&nbsp;każdej porze.</p>
    <div class="przyciski">
-    <a class="btn btn-koral" href="https://client41339.idobooking.com/book-now/" rel="noopener">Sprawdź wolne terminy</a>
+    <a class="btn btn-koral" href="#szukaj">Sprawdź wolne terminy</a>
     <a class="btn btn-jasny" href="tel:+48886741747"><svg><use href="#tel"/></svg>Zadzwoń: 886 741 747</a>
    </div>
   </div>
@@ -257,27 +355,38 @@ p{margin:0}
   <div class="tresc">
    <h2>Masz apartament nad morzem?</h2>
    <p class="lead">Zajmiemy się wynajmem od rezerwacji po sprzątanie, a Ty zawsze widzisz przejrzyste rozliczenia.</p>
-   <div class="przyciski"><a class="btn btn-jasny" href="#wlasciciele"><svg><use href="#dach"/></svg>Współpraca dla właścicieli</a></div>
+   <div class="przyciski"><a class="btn btn-jasny" href="wspolpraca.html"><svg><use href="#dach"/></svg>Współpraca dla właścicieli</a></div>
   </div>
  </div>
 </section>
 
+<div class="wrap pod-gl">
+  <form class="szukaj" id="szukaj" data-ido="https://client41339.idobooking.com/book-now/">
+   <div class="sz-gl"><h2>Sprawdź wolne terminy</h2><p>Wybierz miejscowość, termin i liczbę osób. Wolne apartamenty z aktualną ceną pokaże system rezerwacji IdoBooking.</p></div>
+   <label class="sz-m">Miejscowość<select name="m"><option value="">Wszystkie miejscowości</option><option>Dziwnów</option><option>Dziwnówek</option><option>Międzywodzie</option><option>Międzyzdroje</option><option>Łukęcin</option><option>Wrzosowo</option><option>Wartowo</option></select></label>
+   <label>Przyjazd<input type="date" name="od" required></label>
+   <label>Wyjazd<input type="date" name="do" required></label>
+   <label>Liczba osób<select name="os"><option value="1">1 osoba</option><option value="2" selected>2 osoby</option><option value="3">3 osoby</option><option value="4">4 osoby</option><option value="5">5 osób</option><option value="6">6 osób</option><option value="7">7 osób</option><option value="8">8 osób</option></select></label>
+   <button class="btn btn-koral" type="submit">Pokaż wolne apartamenty</button>
+  </form>
+</div>
+
 <section class="sek" id="apartamenty" aria-labelledby="h-ap">
  <div class="wrap">
   <div class="glowka">
-   <div><h2 id="h-ap">Apartamenty od Międzyzdrojów po Wrzosowo</h2><p>Kilka z blisko pięćdziesięciu miejsc, którymi się opiekujemy. Przesuń, żeby zobaczyć kolejne.</p></div>
+   <div><h2 id="h-ap">Apartamenty od Międzyzdrojów po Wrzosowo</h2><p>Kilka z blisko pięćdziesięciu miejsc, którymi się opiekujemy. Przesuń, żeby zobaczyć kolejne, albo <a href="apartamenty.html">przejdź do pełnej listy z filtrami</a>.</p></div>
    <div class="strzalki"><button type="button" data-kier="-1" aria-label="Poprzednie apartamenty"><svg><use href="#lewo"/></svg></button><button type="button" data-kier="1" aria-label="Następne apartamenty"><svg><use href="#prawo"/></svg></button></div>
   </div>
   <div class="tor" id="tor">
-   <a class="ap" href="https://ddapartments.com.pl/czilu-czilu-chill/" rel="noopener"><div class="foto"><img src="img/ap-czilu-640.webp" srcset="img/ap-czilu-640.webp 640w, img/ap-czilu-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="667" loading="lazy" decoding="async" alt="Jadalnia z okrągłym stołem i salon apartamentu Czilu Czilu"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Dziwnów</span><h3>Czilu Czilu</h3><span class="dane">36 m², 4 osoby</span><div class="cena"><b>od 250 zł <small style="font-weight:400;font-size:14px;color:#4A535E">/ doba</small></b><span>Zobacz</span></div></div></a>
-   <a class="ap" href="https://ddapartments.com.pl/luxury-22/" rel="noopener"><div class="foto"><img src="img/ap-luxury22-640.webp" srcset="img/ap-luxury22-640.webp 640w, img/ap-luxury22-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="667" loading="lazy" decoding="async" alt="Salon apartamentu Luxury 22 z widokiem przez okno"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Dziwnów</span><h3>Luxury 22</h3><span class="dane">42 m², 4 osoby</span><div class="cena"><b>od 250 zł <small style="font-weight:400;font-size:14px;color:#4A535E">/ doba</small></b><span>Zobacz</span></div></div></a>
-   <a class="ap" href="https://ddapartments.com.pl/koral-gardenia/" rel="noopener"><div class="foto"><img src="img/ap-koral-640.webp" srcset="img/ap-koral-640.webp 640w, img/ap-koral-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="667" loading="lazy" decoding="async" alt="Salon z kolorowymi poduszkami i wyjściem na balkon"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Dziwnów</span><h3>Koral 44 Gardenia</h3><span class="dane">42 m², 4 osoby</span><div class="cena"><b>od 250 zł <small style="font-weight:400;font-size:14px;color:#4A535E">/ doba</small></b><span>Zobacz</span></div></div></a>
-   <a class="ap" href="https://ddapartments.com.pl/apartament-na-polwyspie/" rel="noopener"><div class="foto"><img src="img/ap-polwysep-640.webp" srcset="img/ap-polwysep-640.webp 640w, img/ap-polwysep-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="667" loading="lazy" decoding="async" alt="Salon z aneksem kuchennym w Apartamencie na Półwyspie"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Dziwnów</span><h3>Apartament na Półwyspie</h3><span class="dane">42 m², 4 osoby</span><div class="cena"><b>od 149 zł <small style="font-weight:400;font-size:14px;color:#4A535E">/ doba</small></b><span>Zobacz</span></div></div></a>
-   <a class="ap" href="https://ddapartments.com.pl/maritimo/" rel="noopener"><div class="foto"><img src="img/ap-maritimo-640.webp" srcset="img/ap-maritimo-640.webp 640w, img/ap-maritimo-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="667" loading="lazy" decoding="async" alt="Apartament Marítimo z obrazami żaglowców i stołem nakrytym do śniadania"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Dziwnówek</span><h3>Marítimo</h3><span class="dane">33 m², 4 osoby</span><div class="cena"><b>od 199 zł <small style="font-weight:400;font-size:14px;color:#4A535E">/ doba</small></b><span>Zobacz</span></div></div></a>
-   <a class="ap" href="https://ddapartments.com.pl/mewa-miedzyzdroje/" rel="noopener"><div class="foto"><img src="img/ap-mewa-640.webp" srcset="img/ap-mewa-640.webp 640w, img/ap-mewa-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="1500" loading="lazy" decoding="async" alt="Obraz z dwiema mewami na ścianie apartamentu Mewa" style="object-position:50% 62%"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Międzyzdroje</span><h3>Mewa Aquamarina</h3><span class="dane">24 m², 3 osoby</span><div class="cena"><b>od 149 zł <small style="font-weight:400;font-size:14px;color:#4A535E">/ doba</small></b><span>Zobacz</span></div></div></a>
-   <a class="ap" href="https://ddapartments.com.pl/salt-wood-apartment/" rel="noopener"><div class="foto"><img src="img/ap-saltwood-640.webp" srcset="img/ap-saltwood-640.webp 640w, img/ap-saltwood-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="667" loading="lazy" decoding="async" alt="Salon i jadalnia apartamentu Salt &amp; Wood"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Międzywodzie</span><h3>Salt &amp; Wood</h3><span class="dane">46 m², 4 osoby</span><div class="cena"><b>od 199 zł <small style="font-weight:400;font-size:14px;color:#4A535E">/ doba</small></b><span>Zobacz</span></div></div></a>
-   <a class="ap" href="https://ddapartments.com.pl/dom-wartowo/" rel="noopener"><div class="foto"><img src="img/ap-villa-640.webp" srcset="img/ap-villa-640.webp 640w, img/ap-villa-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="667" loading="lazy" decoding="async" alt="Salon Villi Natura z sofą i schodami na piętro"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Wartowo</span><h3>Villa Natura</h3><span class="dane">200 m², 8 osób</span><div class="cena"><b>od 1 000 zł <small style="font-weight:400;font-size:14px;color:#4A535E">/ doba</small></b><span>Zobacz</span></div></div></a>
-   <div class="ap ap-wszystkie"><div><h3>Wszystkie apartamenty i pokoje</h3><p>Dziwnów, Dziwnówek, Wartowo, Międzyzdroje, Międzywodzie, Łukęcin i Wrzosowo. Wolne terminy sprawdzisz od razu w kalendarzu rezerwacji.</p></div><a class="btn btn-koral" href="https://client41339.idobooking.com/book-now/" rel="noopener">Sprawdź wolne terminy</a></div>
+   <a class="ap" href="luxury-22.html" data-m="Dziwnów" data-os="4" data-cechy="basen parking widok"><div class="foto"><img src="img/lux-salon-800.webp" srcset="img/lux-salon-800.webp 800w, img/lux-salon-1600.webp 1600w" sizes="(min-width:900px) 380px, 84vw" width="1600" height="1066" loading="lazy" decoding="async" alt="Salon apartamentu Luxury 22 z widokiem przez okno"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Dziwnów</span><h3>Luxury 22</h3><span class="dane">42 m², 4 osoby</span><ul class="tagi"><li>Basen</li><li>Parking</li><li>Widok na wodę</li></ul><div class="cena"><b>od 250 zł <small>/ doba</small></b><span>Zobacz</span></div></div></a>
+   <a class="ap" href="luxury-22.html" data-m="Dziwnów" data-os="4" data-cechy="widok"><div class="foto"><img src="img/ap-czilu-640.webp" srcset="img/ap-czilu-640.webp 640w, img/ap-czilu-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="667" loading="lazy" decoding="async" alt="Jadalnia z okrągłym stołem i salon apartamentu Czilu Czilu"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Dziwnów</span><h3>Czilu Czilu</h3><span class="dane">36 m², 4 osoby</span><ul class="tagi"><li>Widok na wodę</li></ul><div class="cena"><b>od 250 zł <small>/ doba</small></b><span>Zobacz</span></div></div></a>
+   <a class="ap" href="luxury-22.html" data-m="Dziwnów" data-os="4" data-cechy="widok plaza"><div class="foto"><img src="img/ap-koral-640.webp" srcset="img/ap-koral-640.webp 640w, img/ap-koral-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="667" loading="lazy" decoding="async" alt="Salon z kolorowymi poduszkami i wyjściem na balkon"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Dziwnów</span><h3>Koral 44 Gardenia</h3><span class="dane">42 m², 4 osoby</span><ul class="tagi"><li>Widok na wodę</li><li>Blisko plaży</li></ul><div class="cena"><b>od 250 zł <small>/ doba</small></b><span>Zobacz</span></div></div></a>
+   <a class="ap" href="luxury-22.html" data-m="Dziwnów" data-os="4" data-cechy="plaza"><div class="foto"><img src="img/ap-polwysep-640.webp" srcset="img/ap-polwysep-640.webp 640w, img/ap-polwysep-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="667" loading="lazy" decoding="async" alt="Salon z aneksem kuchennym w Apartamencie na Półwyspie"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Dziwnów</span><h3>Apartament na Półwyspie</h3><span class="dane">42 m², 4 osoby</span><ul class="tagi"><li>Blisko plaży</li></ul><div class="cena"><b>od 149 zł <small>/ doba</small></b><span>Zobacz</span></div></div></a>
+   <a class="ap" href="luxury-22.html" data-m="Dziwnówek" data-os="4" data-cechy="basen"><div class="foto"><img src="img/ap-maritimo-640.webp" srcset="img/ap-maritimo-640.webp 640w, img/ap-maritimo-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="667" loading="lazy" decoding="async" alt="Apartament Marítimo z obrazami żaglowców i stołem nakrytym do śniadania"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Dziwnówek</span><h3>Marítimo</h3><span class="dane">33 m², 4 osoby</span><ul class="tagi"><li>Basen</li></ul><div class="cena"><b>od 199 zł <small>/ doba</small></b><span>Zobacz</span></div></div></a>
+   <a class="ap" href="luxury-22.html" data-m="Międzyzdroje" data-os="3" data-cechy="basen parking plaza"><div class="foto"><img src="img/ap-mewa-640.webp" srcset="img/ap-mewa-640.webp 640w, img/ap-mewa-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="1500" loading="lazy" decoding="async" alt="Obraz z dwiema mewami na ścianie apartamentu Mewa" style="object-position:50% 62%"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Międzyzdroje</span><h3>Mewa Aquamarina</h3><span class="dane">24 m², 3 osoby</span><ul class="tagi"><li>Basen</li><li>Parking</li><li>Blisko plaży</li></ul><div class="cena"><b>od 149 zł <small>/ doba</small></b><span>Zobacz</span></div></div></a>
+   <a class="ap" href="luxury-22.html" data-m="Międzywodzie" data-os="4" data-cechy="plaza"><div class="foto"><img src="img/ap-saltwood-640.webp" srcset="img/ap-saltwood-640.webp 640w, img/ap-saltwood-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="667" loading="lazy" decoding="async" alt="Salon i jadalnia apartamentu Salt &amp; Wood"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Międzywodzie</span><h3>Salt &amp; Wood</h3><span class="dane">46 m², 4 osoby</span><ul class="tagi"><li>Blisko plaży</li></ul><div class="cena"><b>od 199 zł <small>/ doba</small></b><span>Zobacz</span></div></div></a>
+   <a class="ap" href="luxury-22.html" data-m="Wartowo" data-os="8" data-cechy=""><div class="foto"><img src="img/ap-villa-640.webp" srcset="img/ap-villa-640.webp 640w, img/ap-villa-1000.webp 1000w" sizes="(min-width:900px) 380px, 84vw" width="1000" height="667" loading="lazy" decoding="async" alt="Salon Villi Natura z sofą i schodami na piętro"></div><div class="opis"><span class="gdzie"><svg class="okno"><use href="#okno"/></svg>Wartowo</span><h3>Villa Natura</h3><span class="dane">200 m², 8 osób</span><div class="cena"><b>od 1 000 zł <small>/ doba</small></b><span>Zobacz</span></div></div></a>
+   <div class="ap ap-wszystkie"><div><h3>Wszystkie apartamenty i pokoje</h3><p>Dziwnów, Dziwnówek, Wartowo, Międzyzdroje, Międzywodzie, Łukęcin i Wrzosowo. Wolne terminy sprawdzisz od razu w kalendarzu rezerwacji.</p></div><a class="btn btn-koral" href="apartamenty.html">Zobacz wszystkie</a></div>
   </div>
   <p class="przypis">Ceny za dobę według obecnej strony ddapartments.com.pl (stan na 27.11.2026).</p>
  </div>
@@ -290,13 +399,13 @@ p{margin:0}
    <h2 id="h-m">Siedem miejscowości, jedna lokalna ekipa</h2>
    <p class="przypis" style="font-size:17px;margin-top:14px">Jesteśmy z Dziwnowa i znamy każdy zakamarek wybrzeża. Podpowiemy restauracje, atrakcje i pomożemy z biletami czy wycieczką.</p>
    <ul class="lista-m">
-    <li><b>Dziwnów</b><span>19 obiektów</span></li>
-    <li><b>Międzywodzie</b><span>10 obiektów</span></li>
-    <li><b>Wrzosowo</b><span>apartamenty i pokoje</span></li>
-    <li><b>Dziwnówek</b><span>4 obiekty</span></li>
-    <li><b>Międzyzdroje</b><span>4 obiekty</span></li>
-    <li><b>Łukęcin</b><span>2 obiekty</span></li>
-    <li><b>Wartowo</b><span>Villa Natura, 8 osób</span></li>
+    <li><a href="dziwnow.html"><b>Dziwnów</b></a><span>19 obiektów</span></li>
+    <li><a href="apartamenty.html?m=Międzywodzie"><b>Międzywodzie</b></a><span>10 obiektów</span></li>
+    <li><a href="apartamenty.html?m=Wrzosowo"><b>Wrzosowo</b></a><span>apartamenty i pokoje</span></li>
+    <li><a href="apartamenty.html?m=Dziwnówek"><b>Dziwnówek</b></a><span>4 obiekty</span></li>
+    <li><a href="apartamenty.html?m=Międzyzdroje"><b>Międzyzdroje</b></a><span>4 obiekty</span></li>
+    <li><a href="apartamenty.html?m=Łukęcin"><b>Łukęcin</b></a><span>2 obiekty</span></li>
+    <li><a href="apartamenty.html?m=Wartowo"><b>Wartowo</b></a><span>Villa Natura, 8 osób</span></li>
    </ul>
   </div>
  </div>
@@ -362,6 +471,7 @@ p{margin:0}
   </form>
  </div>
 </section>
+
 </main>
 
 <footer class="stopka">
@@ -370,13 +480,13 @@ p{margin:0}
    <div class="logo-s"><img src="img/logo-biale.png" width="560" height="220" alt="D&amp;D Apartments" loading="lazy"><p style="margin-top:14px;max-width:30ch">Apartamenty nad morzem i zarządzanie wynajmem od Międzyzdrojów po Wrzosowo.</p></div>
    <div><h3>Rezerwacje</h3><ul><li><a href="tel:+48886741747">886 741 747</a></li><li><a href="mailto:ddapartments@wp.pl">ddapartments@wp.pl</a></li><li>ul. Mickiewicza 22, Dziwnów</li></ul></div>
    <div><h3>Firma</h3><ul><li>D&amp;D Apartments</li><li>ul. Marynarki Wojennej 10a/3</li><li>72-420 Dziwnów</li><li>NIP 673-178-29-83</li></ul></div>
-   <div><h3>Na skróty</h3><ul><li><a href="#wlasciciele">Dla właścicieli</a></li><li><a href="https://ddapartments.com.pl/regulamin-pobytu/" rel="noopener">Regulamin pobytu</a></li><li><a href="https://ddapartments.com.pl/polityka-prywatnosci/" rel="noopener">Polityka prywatności</a></li><li><a href="https://www.facebook.com/profile.php?id=61555268668579" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/didapartments/" rel="noopener">Instagram</a></li></ul></div>
+   <div><h3>Na skróty</h3><ul><li><a href="apartamenty.html">Apartamenty</a></li><li><a href="wspolpraca.html">Dla właścicieli</a></li><li><a href="https://ddapartments.com.pl/regulamin-pobytu/" rel="noopener">Regulamin pobytu</a></li><li><a href="https://ddapartments.com.pl/polityka-prywatnosci/" rel="noopener">Polityka prywatności</a></li><li><a href="https://www.facebook.com/profile.php?id=61555268668579" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/didapartments/" rel="noopener">Instagram</a></li></ul></div>
   </div>
   <div class="stopka-dol"><span>© 2026 D&amp;D Apartments</span><a class="wylinka-badge" href="https://wylinka.pl/?utm_source=ddapartments.com.pl&amp;utm_medium=stopka&amp;utm_campaign=wykonanie" rel="noopener" title="Strona wykonana przez Wylinka"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.8 22.8l-1.2-7.9 2.2-3.7 15.5 4.6-.5 1.5-7.2 5.5 4.7 15.6 5-15.6 7 0 4.1 12.7-4.2-.9-2.6 1.8-.8-2.2-5.3 15.6-4.3 0 .4 .2-2.1 2.8-1.3-1.1 1.1-1.4-3.1 .2-.1-1.7 2.2-.1-5.7-16.5-4.8 .6-.8 3.1 0 .5-.3 .5 .8 2.2-1.6 .5-.4-1.3-.8 1.6-1.5-.8 .8-1.6-1.4 .6-.6-1.6 2.3-.8 .2-.4 1.3-4.8 5.9-.8-2.4-6.9zM15.2 13.7l-.1-.4-.4 .8-.1 .8 .1 1 .1 .4 .3 .7 .3-.9 .1-.7 0-.8z"/><path class="wy-pod" d="M37.1 49.8l-4.5-13.3 2.6-1.8 4.2 .9 .9 2.8 3-9.7 0-.5 .1-.8 3.2-8.4 .5-1 .6-1 .9-1.1 1.3-1 1.1-.7 1.4-.5 1.4-.3 .7 0 .9 0 1.2 .3 1.4 .6 .8 .5 .7 .7 .6 .7 .5 .9 .3 .9 .1 .9 0 .8-.2 .9-.5 .9-.5 .6-.7 .5-.7 .3-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.6-.1-.6-.3-.7-.4-.5-.4-.4-.5-.3-.6-.3-.7 0-.7 .1-.6 .1-.5 .4-.5 .5-.3 .5-.2 .7-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1-2.1-2.8 .4-.2z"/><path class="wy-old" d="M40.8 50l.4-.2-4.1 0-4.2-12.5 2.5-1.7 4.3 .9 .6 1.9 .6-1.6 0-.3 2.4-7.8 0-.5 .1-.8 3.2-8.4 .4-.8 .6-.9 .9-1.2 .9-.9 1.3-.8 1.4-.6 1.2-.3 1.4-.1 1.3 .1 .6 .2 .8 .3 1.1 .6 .9 .7 .7 .9 .5 .9 .3 .9 .1 1.1-.1 .9-.3 .9-.4 .7-.6 .7-.6 .4-.6 .2-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.5-.1-.6-.2-.6-.3-.5-.4-.5-.5-.3-.6-.3-.7-.1-.6 0-.6 .1-.6 .3-.6 .5-.3 .4-.2 .5-.1 .5-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1zM49.6 17.1l.6 1.7-1.5 1.9 .4 .4 1.8-2.1-.7-2.1zM48.1 28.3l.5 1.8-1.7 1.8 .4 .4 1.9-2-.6-2.2zM37.9 41.7l1.7-1.5-.4-.4-1.7 1.4zM42.6 38.7l-1.5 2.8 1.1 2-1.3 2.6 .5 .2 1.5-2.8-1.1-2 1.4-2.5z"/></svg><span>wykonanie: <b>Wylinka</b></span></a></div>
  </div>
 </footer>
 
-<div class="pasek" id="pasek"><a class="btn btn-ciemny" href="tel:+48886741747"><svg><use href="#tel"/></svg>Zadzwoń</a><a class="btn btn-koral" href="https://client41339.idobooking.com/book-now/" rel="noopener">Wolne terminy</a></div>
+<div class="pasek" id="pasek"><a class="btn btn-ciemny" href="tel:+48886741747"><svg><use href="#tel"/></svg>Zadzwoń</a><a class="btn btn-koral" href="#szukaj">Wolne terminy</a></div>
 
 <script defer src="app.js"></script>
 </body>
