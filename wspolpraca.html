@@ -302,6 +302,24 @@ p{margin:0}
 .kroki span{color:var(--tekst2)}
 .notka{font-size:13px;color:var(--tekst2);margin-top:10px}
 
+/* tresci: regulamin, polityka, blog */
+.tresc-dok{max-width:74ch}
+.tresc-dok h2{font-size:clamp(24px,5.4vw,32px);margin-top:44px}
+.tresc-dok h3{font-size:clamp(20px,4.6vw,24px);margin-top:30px}
+.tresc-dok p{margin-top:14px;color:var(--tekst2)}
+.tresc-dok ul,.tresc-dok ol{margin:14px 0 0;padding-left:22px;color:var(--tekst2);display:grid;gap:8px}
+.tresc-dok li::marker{color:var(--koral)}
+.tresc-dok .wyr{background:var(--szary);border-radius:var(--r);padding:18px 20px;margin-top:22px;color:var(--tekst)}
+.ap-uk .tekst ul{margin:14px 0 0;padding-left:20px;color:var(--tekst2);display:grid;gap:6px}
+.ap-uk .tekst h3{font-size:clamp(21px,4.8vw,26px);margin-top:34px}
+.miasta{display:grid;gap:18px}
+@media (min-width:640px){.miasta{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.miasta{grid-template-columns:repeat(3,1fr);gap:24px}}
+.wpis{display:grid;gap:0;text-decoration:none;color:inherit;border:1px solid var(--linia);border-radius:var(--r);overflow:hidden;background:#fff;max-width:760px}
+.wpis .foto{aspect-ratio:16/9;overflow:hidden}.wpis img{width:100%;height:100%;object-fit:cover}
+.wpis .opis{padding:22px}.wpis h2{font-size:clamp(24px,5vw,30px)}.wpis p{color:var(--tekst2);margin-top:10px}
+.wpis .dalej{display:inline-block;margin-top:14px;color:var(--koral);font-weight:600}
+
 </style>
 </head>
 <body>
@@ -315,7 +333,7 @@ p{margin:0}
 
 <header class="top">
  <div class="top-in">
-  <nav class="nav nav-l" aria-label="Dla gości"><a href="apartamenty.html">Apartamenty</a><a href="dziwnow.html">Miejscowości</a><a href="o-nas.html">O nas</a></nav>
+  <nav class="nav nav-l" aria-label="Dla gości"><a href="apartamenty.html">Apartamenty</a><a href="miejscowosci.html">Miejscowości</a><a href="o-nas.html">O nas</a><a href="blog.html">Blog</a></nav>
   <a class="logo" href="index.html" aria-label="D&amp;D Apartments, strona główna"><img src="img/logo-biale.png" width="560" height="220" alt="D&amp;D Apartments"></a>
   <nav class="nav nav-p" aria-label="Dla właścicieli i kontakt"><a href="wspolpraca.html" aria-current="page">Dla właścicieli</a><a href="kontakt.html">Kontakt</a><a class="btn btn-koral" href="apartamenty.html#szukaj">Rezerwuj</a></nav>
   <div class="top-akcje">
@@ -327,7 +345,7 @@ p{margin:0}
 
 <div class="menu-tel" id="menuTel" role="dialog" aria-modal="true" aria-label="Menu">
  <div class="gora"><img src="img/logo-biale.png" width="560" height="220" alt="D&amp;D Apartments" style="height:40px;width:auto"><button class="ikon" type="button" id="menuZam" aria-label="Zamknij menu"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <nav aria-label="Menu na telefonie"><a href="index.html">Strona główna</a><a href="apartamenty.html">Apartamenty</a><a href="dziwnow.html">Miejscowości</a><a href="o-nas.html">O nas</a><a href="wspolpraca.html" aria-current="page">Dla właścicieli</a><a href="kontakt.html">Kontakt</a></nav>
+ <nav aria-label="Menu na telefonie"><a href="index.html">Strona główna</a><a href="apartamenty.html">Apartamenty</a><a href="miejscowosci.html">Miejscowości</a><a href="o-nas.html">O nas</a><a href="wspolpraca.html" aria-current="page">Dla właścicieli</a><a href="dodaj-apartament.html">Dodaj apartament</a><a href="blog.html">Blog</a><a href="kontakt.html">Kontakt</a></nav>
  <div class="stopa"><a class="btn btn-koral" href="apartamenty.html#szukaj">Sprawdź wolne terminy</a><a class="btn btn-jasny" href="tel:+48886741747"><svg><use href="#tel"/></svg>886 741 747</a></div>
 </div>
 
@@ -389,11 +407,11 @@ p{margin:0}
  <div class="wrap">
   <div class="stopka-in">
    <div class="logo-s"><img src="img/logo-biale.png" width="560" height="220" alt="D&amp;D Apartments" loading="lazy"><p style="margin-top:14px;max-width:30ch">Apartamenty nad morzem i zarządzanie wynajmem od Międzyzdrojów po Wrzosowo.</p></div>
-   <div><h3>Rezerwacje</h3><ul><li><a href="tel:+48886741747">886 741 747</a></li><li><a href="mailto:ddapartments@wp.pl">ddapartments@wp.pl</a></li><li>ul. Mickiewicza 22, Dziwnów</li></ul></div>
+   <div><h3>Dział rezerwacji</h3><ul><li><a href="tel:+48886741747">886 741 747</a></li><li><a href="mailto:ddapartments@wp.pl">ddapartments@wp.pl</a></li><li>ul. Mickiewicza 22, Dziwnów</li><li>pon-pt 8:00-20:00</li><li>sob-nd 8:00-16:00</li></ul></div>
    <div><h3>Firma</h3><ul><li>D&amp;D Apartments</li><li>ul. Marynarki Wojennej 10a/3</li><li>72-420 Dziwnów</li><li>NIP 673-178-29-83</li></ul></div>
-   <div><h3>Na skróty</h3><ul><li><a href="apartamenty.html">Apartamenty</a></li><li><a href="wspolpraca.html">Dla właścicieli</a></li><li><a href="https://ddapartments.com.pl/regulamin-pobytu/" rel="noopener">Regulamin pobytu</a></li><li><a href="https://ddapartments.com.pl/polityka-prywatnosci/" rel="noopener">Polityka prywatności</a></li><li><a href="https://www.facebook.com/profile.php?id=61555268668579" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/didapartments/" rel="noopener">Instagram</a></li></ul></div>
+   <div><h3>Na skróty</h3><ul><li><a href="apartamenty.html">Apartamenty</a></li><li><a href="miejscowosci.html">Miejscowości</a></li><li><a href="wspolpraca.html">Dla właścicieli</a></li><li><a href="dodaj-apartament.html">Dodaj apartament</a></li><li><a href="blog.html">Blog</a></li><li><a href="regulamin-pobytu.html">Regulamin pobytu</a></li><li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li></ul></div>
   </div>
-  <div class="stopka-dol"><span>© 2026 D&amp;D Apartments</span><a class="wylinka-badge" href="https://wylinka.pl/?utm_source=ddapartments.com.pl&amp;utm_medium=stopka&amp;utm_campaign=wykonanie" rel="noopener" title="Strona wykonana przez Wylinka"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.8 22.8l-1.2-7.9 2.2-3.7 15.5 4.6-.5 1.5-7.2 5.5 4.7 15.6 5-15.6 7 0 4.1 12.7-4.2-.9-2.6 1.8-.8-2.2-5.3 15.6-4.3 0 .4 .2-2.1 2.8-1.3-1.1 1.1-1.4-3.1 .2-.1-1.7 2.2-.1-5.7-16.5-4.8 .6-.8 3.1 0 .5-.3 .5 .8 2.2-1.6 .5-.4-1.3-.8 1.6-1.5-.8 .8-1.6-1.4 .6-.6-1.6 2.3-.8 .2-.4 1.3-4.8 5.9-.8-2.4-6.9zM15.2 13.7l-.1-.4-.4 .8-.1 .8 .1 1 .1 .4 .3 .7 .3-.9 .1-.7 0-.8z"/><path class="wy-pod" d="M37.1 49.8l-4.5-13.3 2.6-1.8 4.2 .9 .9 2.8 3-9.7 0-.5 .1-.8 3.2-8.4 .5-1 .6-1 .9-1.1 1.3-1 1.1-.7 1.4-.5 1.4-.3 .7 0 .9 0 1.2 .3 1.4 .6 .8 .5 .7 .7 .6 .7 .5 .9 .3 .9 .1 .9 0 .8-.2 .9-.5 .9-.5 .6-.7 .5-.7 .3-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.6-.1-.6-.3-.7-.4-.5-.4-.4-.5-.3-.6-.3-.7 0-.7 .1-.6 .1-.5 .4-.5 .5-.3 .5-.2 .7-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1-2.1-2.8 .4-.2z"/><path class="wy-old" d="M40.8 50l.4-.2-4.1 0-4.2-12.5 2.5-1.7 4.3 .9 .6 1.9 .6-1.6 0-.3 2.4-7.8 0-.5 .1-.8 3.2-8.4 .4-.8 .6-.9 .9-1.2 .9-.9 1.3-.8 1.4-.6 1.2-.3 1.4-.1 1.3 .1 .6 .2 .8 .3 1.1 .6 .9 .7 .7 .9 .5 .9 .3 .9 .1 1.1-.1 .9-.3 .9-.4 .7-.6 .7-.6 .4-.6 .2-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.5-.1-.6-.2-.6-.3-.5-.4-.5-.5-.3-.6-.3-.7-.1-.6 0-.6 .1-.6 .3-.6 .5-.3 .4-.2 .5-.1 .5-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1zM49.6 17.1l.6 1.7-1.5 1.9 .4 .4 1.8-2.1-.7-2.1zM48.1 28.3l.5 1.8-1.7 1.8 .4 .4 1.9-2-.6-2.2zM37.9 41.7l1.7-1.5-.4-.4-1.7 1.4zM42.6 38.7l-1.5 2.8 1.1 2-1.3 2.6 .5 .2 1.5-2.8-1.1-2 1.4-2.5z"/></svg><span>wykonanie: <b>Wylinka</b></span></a></div>
+  <div class="stopka-dol"><span>© 2026 D&amp;D Apartments</span><span><a href="https://www.facebook.com/profile.php?id=61555268668579" rel="noopener">Facebook</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/didapartments/" rel="noopener">Instagram</a></span></div>
  </div>
 </footer>
 
